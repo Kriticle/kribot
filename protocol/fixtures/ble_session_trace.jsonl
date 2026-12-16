@@ -1,0 +1,10 @@
+{"v":1,"type":"HELLO","session":"s1"}
+{"v":1,"type":"CAPABILITIES","session":"s1","firmware_version":"1.0.0","enabled_actions":["STOP","FORWARD","NOD","LOOK_UP","LOOK_DOWN","RESET_HEAD"]}
+{"v":1,"type":"ARM","session":"s1"}
+{"v":1,"type":"PLAN","session":"s1","id":"p42","steps":[{"action":"NOD","expression":"CURIOUS","sound":"QUESTION_CHIRP","duration_ms":1000}]}
+{"v":1,"type":"PLAN_ACCEPTED","session":"s1","id":"p42"}
+{"v":1,"type":"STEP_PREPARE","session":"s1","id":"p42","index":0,"sound":"QUESTION_CHIRP","duration_ms":1000}
+{"v":1,"type":"STEP_READY","session":"s1","id":"p42","index":0}
+{"v":1,"type":"STEP_STARTED","session":"s1","id":"p42","index":0}
+{"v":1,"type":"STEP_DONE","session":"s1","id":"p42","index":0}
+{"v":1,"type":"PLAN_DONE","session":"s1","id":"p42"}

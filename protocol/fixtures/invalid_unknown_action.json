@@ -1,0 +1,8 @@
+{
+  "sequence": [
+    {"action": "BACKFLIP", "expression": "EXCITED", "sound": "CELEBRATION", "duration_ms": 1000}
+  ],
+  "mood_delta": {"happiness": 0.1, "energy": 0.0, "curiosity": 0.0, "boredom": 0.0},
+  "memory_candidate": null,
+  "learned_routine_candidate": null
+}

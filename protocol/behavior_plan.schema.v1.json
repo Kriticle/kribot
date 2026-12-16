@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompanionBehaviorPlanV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sequence",
+    "mood_delta",
+    "memory_candidate",
+    "learned_routine_candidate"
+  ],
+  "properties": {
+    "sequence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    },
+    "mood_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["happiness", "energy", "curiosity", "boredom"],
+      "properties": {
+        "happiness": { "type": "number", "minimum": -0.2, "maximum": 0.2 },
+        "energy": { "type": "number", "minimum": -0.2, "maximum": 0.2 },
+        "curiosity": { "type": "number", "minimum": -0.2, "maximum": 0.2 },
+        "boredom": { "type": "number", "minimum": -0.2, "maximum": 0.2 }
+      }
+    },
+    "memory_candidate": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "text", "sensitive"],
+          "properties": {
+            "type": { "type": "string", "enum": ["FACT", "PREFERENCE", "SOCIAL"] },
+            "text": { "type": "string", "minLength": 1, "maxLength": 160 },
+            "sensitive": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "learned_routine_candidate": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trigger", "steps"],
+          "properties": {
+            "trigger": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/step"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action", "expression", "sound", "duration_ms"],
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "STOP",
+            "FORWARD",
+            "BACKWARD",
+            "TURN_LEFT",
+            "TURN_RIGHT",
+            "WIGGLE",
+            "SHAKE",
+            "DANCE",
+            "NOD",
+            "LOOK_UP",
+            "LOOK_DOWN",
+            "RESET_HEAD"
+          ]
+        },
+        "expression": {
+          "type": "string",
+          "enum": [
+            "NEUTRAL",
+            "HAPPY",
+            "EXCITED",
+            "CURIOUS",
+            "SAD",
+            "ANGRY",
+            "CONFUSED",
+            "SLEEPY",
+            "SURPRISED",
+            "WORRIED",
+            "LISTENING",
+            "THINKING"
+          ]
+        },
+        "sound": {
+          "type": "string",
+          "enum": [
+            "NONE",
+            "HAPPY_CHIRP",
+            "QUESTION_CHIRP",
+            "CELEBRATION",
+            "PURR",
+            "WHIMPER",
+            "GRUMBLE",
+            "SQUEAK",
+            "SOFT_HUM",
+            "NERVOUS_CHIRP",
+            "REFUSAL_CHIRP",
+            "STARTLED_CHIRP"
+          ]
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        }
+      }
+    }
+  }
+}

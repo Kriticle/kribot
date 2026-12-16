@@ -1,0 +1,14 @@
+{
+  "sequence": [
+    {"action": "NOD", "expression": "CURIOUS", "sound": "QUESTION_CHIRP", "duration_ms": 500},
+    {"action": "STOP", "expression": "NEUTRAL", "sound": "NONE", "duration_ms": 300},
+    {"action": "NOD", "expression": "HAPPY", "sound": "HAPPY_CHIRP", "duration_ms": 500},
+    {"action": "STOP", "expression": "NEUTRAL", "sound": "NONE", "duration_ms": 300},
+    {"action": "LOOK_UP", "expression": "CURIOUS", "sound": "SQUEAK", "duration_ms": 500},
+    {"action": "LOOK_DOWN", "expression": "HAPPY", "sound": "SOFT_HUM", "duration_ms": 500},
+    {"action": "RESET_HEAD", "expression": "NEUTRAL", "sound": "NONE", "duration_ms": 300}
+  ],
+  "mood_delta": {"happiness": 0.1, "energy": -0.05, "curiosity": 0.1, "boredom": -0.1},
+  "memory_candidate": null,
+  "learned_routine_candidate": null
+}

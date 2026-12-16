@@ -1,0 +1,25 @@
+# Secrets and local configuration
+android/local.properties
+*.keystore
+*.jks
+.env
+
+# Gradle and IDE artifacts
+.gradle/
+android/.gradle/
+build/
+android/build/
+android/app/build/
+.idea/
+*.iml
+*.apk
+*.aab
+
+# OS / Python / C++ test artifacts
+.DS_Store
+__pycache__/
+*.pyc
+/tmp/test_arduino_core
+/tmp/test_esp32_core
+*.o
+*.out

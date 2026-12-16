@@ -1,0 +1,183 @@
+{
+  "protocol_version": 1,
+  "limits": {
+    "min_steps": 1,
+    "max_steps": 6,
+    "max_step_duration_ms": 3000,
+    "max_aggregate_duration_ms": 8000,
+    "mood_delta_min": -0.2,
+    "mood_delta_max": 0.2,
+    "mood_state_min": 0.0,
+    "mood_state_max": 1.0,
+    "max_memory_chars": 160,
+    "max_trigger_chars": 64,
+    "max_ble_message_bytes": 4096,
+    "max_uart_line_bytes": 64
+  },
+  "ble": {
+    "service_uuid": "7a6b0001-4c9a-4f3b-9e12-6d8c5a1b0001",
+    "rx_uuid": "7a6b0002-4c9a-4f3b-9e12-6d8c5a1b0001",
+    "tx_uuid": "7a6b0003-4c9a-4f3b-9e12-6d8c5a1b0001",
+    "urgent_stop_uuid": "7a6b0004-4c9a-4f3b-9e12-6d8c5a1b0001",
+    "cccd_uuid": "00002902-0000-1000-8000-00805f9b34fb"
+  },
+  "actions": [
+    {
+      "name": "STOP",
+      "min_ms": 0,
+      "max_ms": 3000,
+      "real_enabled_default": true,
+      "uses_wheels": false,
+      "uses_servo": false,
+      "description": "Stop wheels immediately and hold stationary for the step duration (STOP,0 on UART is immediate interrupt)."
+    },
+    {
+      "name": "FORWARD",
+      "min_ms": 100,
+      "max_ms": 500,
+      "real_enabled_default": true,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Move both wheels forward briefly while forward ultrasonic and cliff checks remain clear."
+    },
+    {
+      "name": "BACKWARD",
+      "min_ms": 100,
+      "max_ms": 500,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Move both wheels in reverse. Disabled in real mode until rear safety sensing is validated."
+    },
+    {
+      "name": "TURN_LEFT",
+      "min_ms": 100,
+      "max_ms": 500,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Rotate left with opposing wheel directions. Disabled in real mode until turning safety is validated."
+    },
+    {
+      "name": "TURN_RIGHT",
+      "min_ms": 100,
+      "max_ms": 500,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Rotate right with opposing wheel directions. Disabled in real mode until turning safety is validated."
+    },
+    {
+      "name": "WIGGLE",
+      "min_ms": 200,
+      "max_ms": 2000,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Short alternating turns with safe stop transitions. Gated in real mode like turns."
+    },
+    {
+      "name": "SHAKE",
+      "min_ms": 200,
+      "max_ms": 2000,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Predefined short side-to-side body motion. Gated in real mode like turns."
+    },
+    {
+      "name": "DANCE",
+      "min_ms": 200,
+      "max_ms": 3000,
+      "real_enabled_default": false,
+      "uses_wheels": true,
+      "uses_servo": false,
+      "description": "Predefined timed expressive sequence with stop transitions. Gated in real mode until validated."
+    },
+    {
+      "name": "NOD",
+      "min_ms": 200,
+      "max_ms": 3000,
+      "real_enabled_default": true,
+      "uses_wheels": false,
+      "uses_servo": true,
+      "description": "Alternate head servo between calibrated safe tilt positions."
+    },
+    {
+      "name": "LOOK_UP",
+      "min_ms": 100,
+      "max_ms": 3000,
+      "real_enabled_default": true,
+      "uses_wheels": false,
+      "uses_servo": true,
+      "description": "Move head servo to calibrated upward position and hold."
+    },
+    {
+      "name": "LOOK_DOWN",
+      "min_ms": 100,
+      "max_ms": 3000,
+      "real_enabled_default": true,
+      "uses_wheels": false,
+      "uses_servo": true,
+      "description": "Move head servo to calibrated downward position and hold."
+    },
+    {
+      "name": "RESET_HEAD",
+      "min_ms": 100,
+      "max_ms": 1000,
+      "real_enabled_default": true,
+      "uses_wheels": false,
+      "uses_servo": true,
+      "description": "Return head servo to calibrated neutral position (90 deg default)."
+    }
+  ],
+  "expressions": [
+    "NEUTRAL",
+    "HAPPY",
+    "EXCITED",
+    "CURIOUS",
+    "SAD",
+    "ANGRY",
+    "CONFUSED",
+    "SLEEPY",
+    "SURPRISED",
+    "WORRIED",
+    "LISTENING",
+    "THINKING"
+  ],
+  "sounds": [
+    "NONE",
+    "HAPPY_CHIRP",
+    "QUESTION_CHIRP",
+    "CELEBRATION",
+    "PURR",
+    "WHIMPER",
+    "GRUMBLE",
+    "SQUEAK",
+    "SOFT_HUM",
+    "NERVOUS_CHIRP",
+    "REFUSAL_CHIRP",
+    "STARTLED_CHIRP"
+  ],
+  "error_codes": [
+    "MALFORMED_JSON",
+    "FRAME_TOO_LARGE",
+    "FRAME_TIMEOUT",
+    "UNKNOWN_SESSION",
+    "DUPLICATE_PLAN",
+    "PLAN_REJECTED",
+    "BUSY",
+    "DISARMED",
+    "OBSTACLE",
+    "CLIFF",
+    "SENSOR_STALE",
+    "SENSOR_INVALID",
+    "ACK_TIMEOUT",
+    "DONE_TIMEOUT",
+    "AUDIO_READY_TIMEOUT",
+    "UART_LINK_LOST",
+    "BLE_DISCONNECTED",
+    "WATCHDOG_TIMEOUT",
+    "USER_STOP"
+  ]
+}

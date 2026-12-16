@@ -1,0 +1,8 @@
+{
+  "sequence": [
+    {"action": "NOD", "expression": "CURIOUS", "sound": "QUESTION_CHIRP", "duration_ms": 900, "pin": 7}
+  ],
+  "mood_delta": {"happiness": 0.1, "energy": 0.0, "curiosity": 0.0, "boredom": 0.0},
+  "memory_candidate": null,
+  "learned_routine_candidate": null
+}

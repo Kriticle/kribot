@@ -1,0 +1,10 @@
+{
+  "sequence": [
+    {"action": "NOD", "expression": "HAPPY", "sound": "HAPPY_CHIRP", "duration_ms": 3000},
+    {"action": "LOOK_UP", "expression": "CURIOUS", "sound": "QUESTION_CHIRP", "duration_ms": 3000},
+    {"action": "STOP", "expression": "NEUTRAL", "sound": "SOFT_HUM", "duration_ms": 2500}
+  ],
+  "mood_delta": {"happiness": 0.1, "energy": -0.1, "curiosity": 0.1, "boredom": -0.1},
+  "memory_candidate": null,
+  "learned_routine_candidate": null
+}

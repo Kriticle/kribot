@@ -1,0 +1,9 @@
+#ifndef KRIBOT_ESP32_BLE_UUIDS_H
+#define KRIBOT_ESP32_BLE_UUIDS_H
+
+#define KRIBOT_BLE_SERVICE_UUID      "7a6b0001-4c9a-4f3b-9e12-6d8c5a1b0001"
+#define KRIBOT_BLE_RX_UUID           "7a6b0002-4c9a-4f3b-9e12-6d8c5a1b0001"
+#define KRIBOT_BLE_TX_UUID           "7a6b0003-4c9a-4f3b-9e12-6d8c5a1b0001"
+#define KRIBOT_BLE_URGENT_STOP_UUID  "7a6b0004-4c9a-4f3b-9e12-6d8c5a1b0001"
+
+#endif

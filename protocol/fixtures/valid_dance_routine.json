@@ -1,0 +1,16 @@
+{
+  "sequence": [
+    {"action": "NOD", "expression": "EXCITED", "sound": "HAPPY_CHIRP", "duration_ms": 600},
+    {"action": "DANCE", "expression": "EXCITED", "sound": "CELEBRATION", "duration_ms": 2000},
+    {"action": "STOP", "expression": "HAPPY", "sound": "NONE", "duration_ms": 500}
+  ],
+  "mood_delta": {"happiness": 0.15, "energy": -0.1, "curiosity": 0.05, "boredom": -0.15},
+  "memory_candidate": null,
+  "learned_routine_candidate": {
+    "trigger": "potato",
+    "steps": [
+      {"action": "DANCE", "expression": "EXCITED", "sound": "CELEBRATION", "duration_ms": 2000},
+      {"action": "STOP", "expression": "HAPPY", "sound": "HAPPY_CHIRP", "duration_ms": 500}
+    ]
+  }
+}
